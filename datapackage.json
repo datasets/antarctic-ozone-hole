@@ -6,8 +6,8 @@
   "version": "2026.11.0",
   "licenses": [
     {
-      "name": "CC0-1.0",
-      "title": "Creative Commons Zero (NASA Earthdata data-use guidance: \"Unless the content is marked with a use restriction or license, data provided from a NASA-led mission are licensed as Creative Commons Zero (CC0).\"). Please credit NASA Ozone Watch.",
+      "name": "other-pd",
+      "title": "Public domain in the United States (NASA-produced statistics)",
       "path": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-guidance"
     }
   ],
@@ -43,7 +43,7 @@
           {
             "name": "year",
             "type": "integer",
-            "description": "Year of the southern spring season (the hole forms in August and closes between November and December)."
+            "description": "Year of the southern spring season."
           },
           {
             "name": "mean_area_mkm2",
@@ -108,6 +108,10 @@
         "transform": [
           {
             "filter": "isValid(datum.mean_area_mkm2) && datum.mean_area_mkm2 !== ''"
+          },
+          {
+            "calculate": "datum.year < 1995 ? 'before-gap' : 'after-gap'",
+            "as": "series_segment"
           }
         ],
         "mark": {
@@ -129,6 +133,10 @@
             "axis": {
               "title": "Mean area, million km²"
             }
+          },
+          "detail": {
+            "field": "series_segment",
+            "type": "nominal"
           },
           "tooltip": [
             {

@@ -1,6 +1,6 @@
 # Fact check: antarctic-ozone-hole
 
-Claims (README "What stands out"): the 2026 mean ozone hole area (7 September to 13 October) was 24.92 million km², up from 18.71 in 2025; the largest since 2015 (25.64); seventh largest of 47 measured seasons since 1979; the six larger were 2006 (26.60, the largest), 1998, 2003, 2015, 2008 and 2001. The ten seasons 2017-2026 averaged 20.60 million km², against 22.72 for 2000-2009. A least-squares line over 2000-2026 falls by 0.68 million km² a decade; single years since 2000 range from 9.34 (2019) to 26.60 (2006).
+Verified numerical comparisons and diagnostic calculations: the 2026 mean ozone hole area (7 September to 13 October) was 24.92 million km², up from 18.71 in 2025; the largest since 2015 (25.64); seventh largest of 47 measured seasons since 1979; the six larger were 2006 (26.60, the largest), 1998, 2003, 2015, 2008 and 2001. The ten seasons 2017-2026 averaged 20.60 million km², against 22.72 for 2000-2009. Diagnostic only: a least-squares line over 2000-2026 falls by 0.68 million km² a decade. Single years since 2000 range from 9.34 (2019) to 26.60 (2006).
 
 Also in README: 48 rows, 1979-2026; 1995 is the only `no-data` row; 2026 is `extremes-pending`.
 
@@ -41,7 +41,7 @@ Output:
 
 Notes for the checker:
 
-- The trend slope depends on the start year (from 2001 it is -0.46 a decade, also printed); the README presents it as small next to year-to-year swings, not as a firm rate.
+- The fitted slope depends on the start year: -0.68 million km² per decade for 2000-2026 and -0.46 for 2001-2026. These are descriptive fits, not established rates of recovery; headline copy uses explicitly dated ten-year averages.
 - Sources of numbers not in the CSV: 2026 one-day maximum 27.1 million km² on 18 September and the "unusually powerful polar vortex" quote are in `archive/nasa-2026-ozone-hole-report.html` (https://science.nasa.gov/earth/2026-ozone-hole/). Definitions (220 DU, south of 40°S) are in `archive/meteorology-SH.html`. "There are no data for 1995" is in `archive/annual_data.html`.
 - `scripts/build.mjs` cross-checks the two-decimal seasonal means against NASA's one-decimal `annual_data.txt` for all 46 years it lists (within 0.05).
 - Licence quote: https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-guidance, section "Licensing and Copyright" (archived as `archive/data-use-guidance.html`).

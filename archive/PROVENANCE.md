@@ -45,7 +45,7 @@ From the Ozone Watch footer (every page, archived in `disclaimers.html`):
 
 > Please credit all material to "NASA Ozone Watch" unless otherwise noted.
 
-The Ozone Watch files carry no use restriction or licence of their own. They are NASA Goddard statistics derived from satellite measurements (TOMS, OMI, OMPS) and NASA GMAO model fields, and are factual data produced by a US federal agency in any case. Licence id used: `CC0-1.0`, with the requested credit given in the README. The CSV is a reformatting of NASA's files and is not presented as a NASA product.
+The Ozone Watch files carry no use restriction or licence of their own. They are NASA Goddard statistics derived from satellite measurements (TOMS, OMI, OMPS) and NASA GMAO model fields, and are factual data produced by a US federal agency in any case. Licence id used: `other-pd`, describing the NASA-produced statistical compilation as public domain in the United States; this does not assign a licence to all underlying partner-instrument products. The requested credit is given in the README. The CSV is a reformatting of NASA's files and is not presented as a NASA product.
 
 ## Not included
 
