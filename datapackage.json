@@ -1,0 +1,154 @@
+{
+  "name": "antarctic-ozone-hole",
+  "title": "Antarctic ozone hole by year, 1979-2026 (NASA Ozone Watch)",
+  "description": "The size and depth of the Antarctic ozone hole each year since 1979, from NASA Ozone Watch: the mean area of the hole (the region south of 40°S where total-column ozone is below 220 Dobson units) over NASA's standard window of 7 September to 13 October, the mean of the daily minimum ozone over 21 September to 16 October, and each year's maximum daily area and minimum daily ozone with their dates. Areas are in million square kilometres, ozone in Dobson units. NASA has no data for 1995.",
+  "status": "monitored",
+  "version": "2026.11.0",
+  "licenses": [
+    {
+      "name": "CC0-1.0",
+      "title": "Creative Commons Zero (NASA Earthdata data-use guidance: \"Unless the content is marked with a use restriction or license, data provided from a NASA-led mission are licensed as Creative Commons Zero (CC0).\"). Please credit NASA Ozone Watch.",
+      "path": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-guidance"
+    }
+  ],
+  "sources": [
+    {
+      "title": "NASA Ozone Watch - Southern Hemisphere ozone hole area, mean 7 September to 13 October (TOMS+OMI+OMPS)",
+      "path": "https://ozonewatch.gsfc.nasa.gov/meteorology/figures/ozone/to3area_0907-1013_toms+omi+omps.txt"
+    },
+    {
+      "title": "NASA Ozone Watch - Southern Hemisphere minimum ozone, mean 21 September to 16 October (TOMS+OMI+OMPS)",
+      "path": "https://ozonewatch.gsfc.nasa.gov/meteorology/figures/ozone/to3min_0921-1016_toms+omi+omps.txt"
+    },
+    {
+      "title": "NASA Ozone Watch - Annual Records: maximum daily ozone hole area and minimum daily ozone, with dates",
+      "path": "https://ozonewatch.gsfc.nasa.gov/statistics/annual_data.html"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml"
+  },
+  "resources": [
+    {
+      "path": "data/ozone-hole.csv",
+      "name": "ozone-hole",
+      "title": "Antarctic ozone hole: seasonal means and annual extremes by year",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Year of the southern spring season (the hole forms in August and closes between November and December)."
+          },
+          {
+            "name": "mean_area_mkm2",
+            "type": "number",
+            "description": "Ozone hole area, million square kilometres: the area south of 40°S where total-column ozone is below 220 Dobson units, averaged over the daily values from 7 September to 13 October. NASA's seasonal file, two decimals. Empty when NASA has no data (1995)."
+          },
+          {
+            "name": "mean_min_ozone_du",
+            "type": "number",
+            "description": "Minimum ozone, Dobson units: the lowest total-column ozone value measured south of 40°S each day (no interpolation of missing values), averaged over 21 September to 16 October. NASA's seasonal file, two decimals. Empty when NASA has no data (1995)."
+          },
+          {
+            "name": "max_daily_area_mkm2",
+            "type": "number",
+            "description": "Largest single-day ozone hole area in the year, million square kilometres (NASA Annual Records, one decimal). Empty until NASA adds the year to its Annual Records table."
+          },
+          {
+            "name": "max_daily_area_date",
+            "type": "date",
+            "description": "Date of the largest single-day area (NASA Annual Records)."
+          },
+          {
+            "name": "min_daily_ozone_du",
+            "type": "number",
+            "description": "Lowest single-day minimum ozone in the year, Dobson units (NASA Annual Records, whole numbers). Empty until NASA adds the year to its Annual Records table."
+          },
+          {
+            "name": "min_daily_ozone_date",
+            "type": "date",
+            "description": "Date of the lowest single-day minimum ozone (NASA Annual Records)."
+          },
+          {
+            "name": "data_status",
+            "type": "string",
+            "description": "published: all values published by NASA. no-data: NASA has no data for the year (1995). extremes-pending: the seasonal means are published but the year is not yet in NASA's Annual Records table.",
+            "constraints": {
+              "enum": [
+                "published",
+                "no-data",
+                "extremes-pending"
+              ]
+            }
+          }
+        ],
+        "primaryKey": [
+          "year"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "mean-area-chart",
+      "title": "Antarctic ozone hole: mean area, 7 September to 13 October (million km²)",
+      "resources": [
+        "ozone-hole"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "filter": "isValid(datum.mean_area_mkm2) && datum.mean_area_mkm2 !== ''"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "point": true
+        },
+        "encoding": {
+          "x": {
+            "field": "year",
+            "type": "quantitative",
+            "axis": {
+              "title": "Year",
+              "format": "d"
+            }
+          },
+          "y": {
+            "field": "mean_area_mkm2",
+            "type": "quantitative",
+            "axis": {
+              "title": "Mean area, million km²"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "year",
+              "type": "quantitative",
+              "format": "d"
+            },
+            {
+              "field": "mean_area_mkm2",
+              "type": "quantitative",
+              "title": "Mean area, million km²"
+            },
+            {
+              "field": "mean_min_ozone_du",
+              "type": "quantitative",
+              "title": "Mean minimum ozone, DU"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

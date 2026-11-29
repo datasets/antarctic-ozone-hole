@@ -1,0 +1,38 @@
+# Fetches NASA Ozone Watch's Antarctic ozone-hole statistics and rebuilds data/ozone-hole.csv.
+# The seasonal means are published once the 7 Sep-13 Oct and 21 Sep-16 Oct windows close,
+# and NASA adds each year to its Annual Records table after the season ends (the hole closes
+# in November or December). Runs monthly from October to March and commits only when the
+# data changed; the refresh cadence declared in datapackage.json is annual.
+name: update
+on:
+  schedule:
+    - cron: "23 6 18 1,2,3,10,11,12 *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch NASA Ozone Watch files
+        run: node scripts/fetch.mjs
+      - name: Build CSV
+        run: node scripts/build.mjs
+      - name: Commit if the data changed
+        run: |
+          if git diff --quiet -- data/ archive/*.txt; then
+            echo "NASA data unchanged; nothing to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ archive/
+          git commit -m "Update Antarctic ozone hole data from NASA Ozone Watch ($(date -u +%Y-%m-%d))"
+          git push

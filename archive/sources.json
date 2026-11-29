@@ -1,0 +1,62 @@
+{
+  "retrieved": "2026-11-29",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+  "files": [
+    {
+      "name": "to3area_0907-1013_toms+omi+omps.txt",
+      "url": "https://ozonewatch.gsfc.nasa.gov/meteorology/figures/ozone/to3area_0907-1013_toms+omi+omps.txt",
+      "bytes": 1823,
+      "sha256": "ac74f229c58cb9ad3bbea7b525f15d107f3679ebcdbec15b0cb5676554f7b8b1",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "name": "to3min_0921-1016_toms+omi+omps.txt",
+      "url": "https://ozonewatch.gsfc.nasa.gov/meteorology/figures/ozone/to3min_0921-1016_toms+omi+omps.txt",
+      "bytes": 1812,
+      "sha256": "526c16af65865722731d2b37597e586ac4943d7335e23b30c09db3de622eac40",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "name": "ytd_data.txt",
+      "url": "https://ozonewatch.gsfc.nasa.gov/statistics/ytd_data.txt",
+      "bytes": 2491,
+      "sha256": "8937457b716327fbb813b540e965d8f8b1501b684517753ee4ec8f417d4298f0",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "name": "annual_data.txt",
+      "url": "https://ozonewatch.gsfc.nasa.gov/statistics/annual_data.txt",
+      "bytes": 1890,
+      "sha256": "bdbd12e5a9c6add8321947dca7be710162fdf99b8a5c43540c8b83d6bf929679",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "name": "annual_data.html",
+      "url": "https://ozonewatch.gsfc.nasa.gov/statistics/annual_data.html",
+      "bytes": 64610,
+      "sha256": "15180646eddb3827ac1c8fa55dc09a5da275096c056e6e3f586865015536492e",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "name": "meteorology-SH.html",
+      "url": "https://ozonewatch.gsfc.nasa.gov/meteorology/SH.html",
+      "bytes": 46431,
+      "sha256": "0656195593095072df46aa3b33117407a6c4accd2d3999c2a593cc284c632f96",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "name": "disclaimers.html",
+      "url": "https://ozonewatch.gsfc.nasa.gov/disclaimers.html",
+      "bytes": 6692,
+      "sha256": "7eda48a08d2bbd060d63906e54286765d1c161d7f671a3e6d179f028a45c6f79",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "name": "data-use-guidance.html",
+      "url": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-guidance",
+      "bytes": 140719,
+      "sha256": "10b45ccd1242310b7890b8238fb0fdda6956924ba799da5cfac4cdd6e1c33b8e",
+      "retrieved": "2026-11-29"
+    }
+  ]
+}
