@@ -1,7 +1,7 @@
 {
   "name": "antarctic-ozone-hole",
-  "title": "Antarctic ozone hole by year, 1979-2026 (NASA Ozone Watch)",
-  "description": "The size and depth of the Antarctic ozone hole each year since 1979, from NASA Ozone Watch: the mean area of the hole (the region south of 40°S where total-column ozone is below 220 Dobson units) over NASA's standard window of 7 September to 13 October, the mean of the daily minimum ozone over 21 September to 16 October, and each year's maximum daily area and minimum daily ozone with their dates. Areas are in million square kilometres, ozone in Dobson units. NASA has no data for 1995.",
+  "title": "Antarctic Ozone Hole: Size and Depth Each Year",
+  "description": "The Antarctic ozone hole grew from almost nothing in 1979 to about 25 million square kilometres in 2026, its largest since 2015. Its size and depth each southern spring since 1979, from NASA Ozone Watch.",
   "status": "monitored",
   "version": "2026.11.0",
   "licenses": [
@@ -97,7 +97,8 @@
   "views": [
     {
       "name": "mean-area-chart",
-      "title": "Antarctic ozone hole: mean area, 7 September to 13 October (million km²)",
+      "title": "The 2026 ozone hole was the largest since 2015",
+      "description": "Average area of the Antarctic ozone hole from 7 September to 13 October each year. NASA has no data for 1995.",
       "resources": [
         "ozone-hole"
       ],
@@ -114,48 +115,123 @@
             "as": "series_segment"
           }
         ],
-        "mark": {
-          "type": "line",
-          "point": true
-        },
-        "encoding": {
-          "x": {
-            "field": "year",
-            "type": "quantitative",
-            "axis": {
-              "title": "Year",
-              "format": "d"
-            }
-          },
-          "y": {
-            "field": "mean_area_mkm2",
-            "type": "quantitative",
-            "axis": {
-              "title": "Mean area, million km²"
-            }
-          },
-          "detail": {
-            "field": "series_segment",
-            "type": "nominal"
-          },
-          "tooltip": [
-            {
-              "field": "year",
-              "type": "quantitative",
-              "format": "d"
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "color": "#111827",
+              "strokeWidth": 2
             },
-            {
-              "field": "mean_area_mkm2",
-              "type": "quantitative",
-              "title": "Mean area, million km²"
-            },
-            {
-              "field": "mean_min_ozone_du",
-              "type": "quantitative",
-              "title": "Mean minimum ozone, DU"
+            "encoding": {
+              "x": {
+                "field": "year",
+                "type": "quantitative",
+                "axis": {
+                  "title": null,
+                  "format": "d",
+                  "tickCount": 10
+                },
+                "scale": {
+                  "domain": [
+                    1979,
+                    2026
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "mean_area_mkm2",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Area, million km²"
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    30
+                  ]
+                }
+              },
+              "detail": {
+                "field": "series_segment",
+                "type": "nominal"
+              },
+              "tooltip": [
+                {
+                  "field": "year",
+                  "type": "quantitative",
+                  "format": "d",
+                  "title": "Year"
+                },
+                {
+                  "field": "mean_area_mkm2",
+                  "type": "quantitative",
+                  "format": ".1f",
+                  "title": "Area, million km²"
+                },
+                {
+                  "field": "mean_min_ozone_du",
+                  "type": "quantitative",
+                  "format": ".0f",
+                  "title": "Lowest ozone, Dobson units"
+                }
+              ]
             }
-          ]
-        }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.year == 2026"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 11,
+              "color": "#555",
+              "align": "right",
+              "dy": -12
+            },
+            "encoding": {
+              "x": {
+                "field": "year",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "mean_area_mkm2",
+                "type": "quantitative"
+              },
+              "text": {
+                "value": "2026: 25 million km²"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.year == 2019"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 11,
+              "color": "#555",
+              "dy": 14
+            },
+            "encoding": {
+              "x": {
+                "field": "year",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "mean_area_mkm2",
+                "type": "quantitative"
+              },
+              "text": {
+                "value": "2019: 9 million km²"
+              }
+            }
+          }
+        ]
       }
     }
   ]
