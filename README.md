@@ -6,7 +6,7 @@ The data are updated annually: a scheduled job checks NASA's files each month fr
 
 The 2026 ozone hole was the largest since 2015. Averaged over NASA's 7 September to 13 October window it covered 24.92 million km², up from 18.71 million km² in 2025. That is the seventh largest of the 47 seasons NASA has measured since 1979; the six larger were 2006 (26.60, the largest), 1998, 2003, 2015 (25.64), 2008 and 2001.
 
-The ten seasons from 2017 to 2026 averaged 20.60 million km², compared with 22.72 million km² for 2000 to 2009. Individual seasonal means since 2000 ranged from 9.34 million km² in 2019 to 26.60 million km² in 2006. These comparisons describe the observed areas; they do not establish a steady rate of recovery. NASA attributed the large 2026 hole partly to "an unusually powerful polar vortex" ([NASA, 2026 ozone hole report](https://science.nasa.gov/earth/2026-ozone-hole/)). Area depends on both ozone-depleting substances and stratospheric weather.
+The ten seasons from 2017 to 2026 averaged 20.60 million km², compared with 22.72 million km² for 2000 to 2009. Individual seasonal means since 2000 ranged from 9.34 million km² in 2019 to 26.60 million km² in 2006. These comparisons describe the observed areas; they do not establish a steady rate of recovery. NASA attributed the large 2026 hole partly to "an unusually powerful polar vortex" ([NASA, 2026 ozone hole report](https://web.archive.org/web/20261207022303/https://science.nasa.gov/earth/2026-ozone-hole/) (archived)). Area depends on both ozone-depleting substances and stratospheric weather.
 
 ## Data
 
