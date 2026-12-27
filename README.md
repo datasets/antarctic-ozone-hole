@@ -1,4 +1,4 @@
-How big and how deep the Antarctic ozone hole has been each southern spring since 1979, from NASA Ozone Watch: one row per year with the mean area of the hole over NASA's standard window, the mean minimum ozone, and the year's largest single-day area and lowest single-day ozone with their dates. Areas are in million square kilometres (million km²), ozone in Dobson units (DU). NASA has no data for 1995, which has its own row marked `no-data`.
+The Antarctic ozone hole was bigger in 2026 than in 2000. How big and how deep the Antarctic ozone hole has been each southern spring since 1979, from NASA Ozone Watch: one row per year with the mean area of the hole over NASA's standard window, the mean minimum ozone, and the year's largest single-day area and lowest single-day ozone with their dates. Areas are in million square kilometres (million km²), ozone in Dobson units (DU). NASA has no data for 1995, which has its own row marked `no-data`.
 
 The data are updated annually: a scheduled job checks NASA's files each month from October to March and rebuilds the table when they change. This version runs to the 2026 season.
 
