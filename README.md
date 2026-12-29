@@ -8,6 +8,10 @@ The 2026 ozone hole was the largest since 2015. Averaged over NASA's 7 September
 
 The ten seasons from 2017 to 2026 averaged 20.60 million km², compared with 22.72 million km² for 2000 to 2009. Individual seasonal means since 2000 ranged from 9.34 million km² in 2019 to 26.60 million km² in 2006. These comparisons describe the observed areas; they do not establish a steady rate of recovery. NASA attributed the large 2026 hole partly to "an unusually powerful polar vortex" ([NASA, 2026 ozone hole report](https://web.archive.org/web/20261207022303/https://science.nasa.gov/earth/2026-ozone-hole/) (archived)). Area depends on both ozone-depleting substances and stratospheric weather.
 
+## Stories from this data
+
+- [If the ozone layer is healing, why is the hole still so big?](https://datahub.io/blog/ozone-hole-2026): The Antarctic ozone hole in 2026 was the biggest since 2015, about the size of North America and as big as in 2000, when the chemicals that cause it were near their peak. So is the ozone layer healing or not?
+
 ## Data
 
 ### data/ozone-hole.csv
